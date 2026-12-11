@@ -4,10 +4,13 @@ plugins {
 
 android {
     namespace = "com.github.penfeizhou.animation.awebpencoder"
-    compileSdk = 37
-
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     defaultConfig {
-        minSdk = 21
+        minSdk = 23
     }
 
     buildTypes {

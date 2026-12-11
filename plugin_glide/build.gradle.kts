@@ -4,10 +4,13 @@ plugins {
 
 android {
     namespace = "com.github.penfeizhou.animation.glide"
-    compileSdk = 37
-
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     defaultConfig {
-        minSdk = 21
+        minSdk = 23
     }
 
     buildTypes {
@@ -27,8 +30,8 @@ android {
 dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
 
-    implementation("com.github.bumptech.glide:glide:5.0.7")
-    annotationProcessor("com.github.bumptech.glide:compiler:5.0.7")
+    implementation("com.github.bumptech.glide:glide:5.0.10")
+    annotationProcessor("com.github.bumptech.glide:compiler:5.0.10")
     api(project(":awebp"))
     api(project(":apng"))
     api(project(":gif"))

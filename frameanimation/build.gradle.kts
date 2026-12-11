@@ -4,10 +4,13 @@ plugins {
 
 android {
     namespace = "com.github.penfeizhou.animation.frameanimation"
-    compileSdk = 37
-
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
     defaultConfig {
-        minSdk = 21
+        minSdk = 23
     }
 
     buildTypes {
@@ -26,7 +29,7 @@ android {
 
 dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
-    api("androidx.annotation:annotation:1.10.0")
+    api("androidx.annotation:annotation:1.11.0")
     api("androidx.vectordrawable:vectordrawable-animated:1.2.0")
 
 }
